@@ -62,13 +62,10 @@ const Auth = () => {
     if (isLoginMode) {
       // LOGIN
       try {
-        console.log('Login attempt:', {
-          email: formState.inputs.email.value,
-          password: formState.inputs.password.value
-        });
+       
 
         const responseData = await sendRequest(
-          process.env.REACT_APP_BACKEND_URL+'/users/login',
+          import.meta.env.VITE_BACKEND_URL+'/users/login',
           'POST',
           JSON.stringify({
             email: formState.inputs.email.value,
@@ -77,8 +74,7 @@ const Auth = () => {
           { 'Content-Type': 'application/json' }
         );
 
-        console.log('Login successful:', responseData);
-        auth.login(responseData.userId, responseData.token);
+      auth.login(responseData.userId, responseData.token);
 
       } catch (err) {
         console.error('Login failed:', err.message);
@@ -88,12 +84,7 @@ const Auth = () => {
     } else {
       // SIGNUP
       try {
-        console.log('Signup attempt:', {
-          name: formState.inputs.name.value,
-          email: formState.inputs.email.value,
-          password: formState.inputs.password.value,
-          image: formState.inputs.image.value
-        });
+
 
         const formData = new FormData();
         formData.append('name', formState.inputs.name.value);
@@ -102,13 +93,11 @@ const Auth = () => {
         formData.append('image', formState.inputs.image.value); // must be File object
 
         const responseData = await sendRequest(
-          process.env.REACT_APP_BACKEND_URL +'/users/signup',
+          import.meta.env.VITE_BACKEND_URL +'/users/signup',
           'POST',
           formData
         );
-
-        console.log('Signup successful:', responseData);
-        auth.login(responseData.userId, responseData.token);
+         auth.login(responseData.userId, responseData.token);
 
       } catch (err) {
         console.error('Signup failed:', err.message);

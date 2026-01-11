@@ -42,14 +42,14 @@ const NewPlace = () => {
       formData.append('image', formState.inputs.image.value);
       formData.append('creator', auth.userId);
 
-      await sendRequest(
-        process.env.REACT_APP_BACKEND_URL + '/places',
-        'POST',
-        formData,
-        {
-          Authorization: 'Bearer ' + auth.token
-        }
-      );
+await sendRequest(
+  `${import.meta.env.VITE_BACKEND_URL}/places`,
+  'POST',
+  formData,
+  {
+    Authorization: 'Bearer ' + auth.token
+  }
+);
 
       history.push('/');
     } catch (err) {}
